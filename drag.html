@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and drop</title>
+    <link rel="stylesheet" href="drag.css">
+</head>
+<body>
+    <div class="container">
+        <div id="left">
+            <div class="list" draggable="true"><img src="dots.png">list them 1</div>
+            <div class="list" draggable="true"><img src="dots.png">list them 2</div>
+            <div class="list" draggable="true"><img src="dots.png">list them 3</div>
+            <div class="list" draggable="true"><img src="dots.png">list them 4</div>
+        </div>
+      <div id="right"></div>
+    </div>
+
+    <script>
+        let lists = document.getElementsByClassName("list");
+        let rightBox = document.getElementById("right");
+        let leftBox = document.getElementById("left");
+        let selected = null;
+      
+        for (let list of lists) {
+          list.addEventListener("dragstart", function (e) {
+            selected = e.target;
+          });
+        }
+      
+        [leftBox, rightBox].forEach(box => {
+          box.addEventListener("dragover", function (e) {
+            e.preventDefault();
+          });
+      
+          box.addEventListener("drop", function (e) {
+            box.appendChild(selected);
+            selected = null;
+          });
+        });
+      </script>
+
+
+</body>
+</html>
